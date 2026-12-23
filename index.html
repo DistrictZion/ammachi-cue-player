@@ -3,103 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ammachi show cue player</title>
+<title>Y's Men International · Show Music</title>
+<link rel="icon" href="assets/ysmen-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
 <style>
-  :root{--bg:#141217;--panel:#1f1c25;--line:#35303e;--text:#f4f1f6;--mute:#a69fb0;--go:#f5b301}
+  :root{--blue:#00529b;--deep:#063a6b;--red:#c30a28;--gold:#ffd200;--ink:#14233a;--mute:#56667d;--line:#d8e1ee;--bg:#eef3fa}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
-  main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;max-width:1200px;margin:0 auto;padding:20px}
-  @media(max-width:860px){main{grid-template-columns:1fr}}
-  .deck{position:sticky;top:20px;align-self:start}
-  @media(max-width:860px){.deck{position:static}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Poppins,"Segoe UI",system-ui,sans-serif}
+  header{background:#fff;border-bottom:6px solid var(--red);box-shadow:0 6px 0 var(--blue);margin-bottom:6px}
+  header div{display:flex;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:12px 20px}
+  header img{height:84px;width:auto}
+  h1{margin:0;font-size:1.6rem;line-height:1.2;color:var(--blue)}
+  header p{margin:2px 0 0;color:var(--red);font-weight:600}
+  main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;max-width:1180px;margin:0 auto;padding:24px 20px}
+  .deck{position:sticky;top:16px;align-self:start;background:var(--deep);color:#fff;border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(6,58,107,.25)}
   .screen{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
   .screen iframe{display:block;width:100%;height:100%;border:0}
-  h1{font-size:1.5rem;margin:14px 0 2px}
-  .sub{color:var(--mute);min-height:1.45em}
-  .clock{font-size:2.6rem;font-variant-numeric:tabular-nums;margin:6px 0}
-  .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:var(--go)}
-  button,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
-  button:hover{border-color:var(--go)}
-  :focus-visible{outline:2px solid var(--go);outline-offset:2px}
-  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-  #go{background:var(--go);border-color:var(--go);color:#1b1400;font-weight:700;font-size:1.3rem;padding:14px 44px}
-  .box{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:16px}
-  .box b{display:block}
-  .box small{color:var(--mute)}
+  .count{margin:16px 0 0;color:var(--gold);font-weight:600}
+  h2{margin:2px 0;font-size:1.7rem;line-height:1.25;text-wrap:balance}
+  .info{color:#c4d6ec;min-height:1.45em}
+  .clock{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-variant-numeric:tabular-nums}
+  .clock b{font-size:3.4rem;line-height:1.1}
+  .clock span{color:#c4d6ec}
+  .bar{height:10px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--gold)}
+  button{font:inherit;cursor:pointer;border-radius:12px}
+  button:disabled{opacity:.5;cursor:wait}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .controls{display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:10px;margin-top:16px}
+  .controls button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:12px}
+  .controls button:hover{background:rgba(255,255,255,.12)}
+  .controls #go{background:var(--red);border-color:var(--red);font-size:1.5rem;font-weight:700;padding:16px}
+  .controls #go:hover{background:#a30821}
+  .next{margin:14px 0 0;color:#c4d6ec}
+  .next strong{color:#fff}
+  .keys{margin:8px 0 0;font-size:.82rem;color:#9fb8d6}
   ol{list-style:none;margin:0;padding:0}
-  li button{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;width:100%;text-align:left;margin-bottom:8px;padding:12px}
-  li button[aria-current="true"]{border-color:var(--go);background:#332a12}
-  li span{color:var(--mute);font-size:.85rem;display:block}
-  li span.cut{color:var(--go)}
-  li time{font-variant-numeric:tabular-nums;color:var(--mute);text-align:right;font-size:.9rem}
+  li button{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;width:100%;margin-bottom:8px;padding:12px 14px;text-align:left;background:#fff;color:var(--ink);border:2px solid transparent}
+  li button:hover{border-color:var(--line)}
+  li i{display:grid;place-items:start center;width:40px;height:35px;padding-top:2px;font-style:normal;font-weight:700;color:#fff;background:var(--blue);clip-path:polygon(0 0,100% 0,50% 100%)}
+  li span{display:block;font-size:.85rem;color:var(--mute)}
+  li strong{font-weight:600}
+  li time{font-variant-numeric:tabular-nums;color:var(--mute)}
+  li.done button{background:#e3eaf5}
+  li.done i{background:#8ea6c6}
+  li button[aria-current="true"]{border-color:var(--red);background:#fff}
+  li button[aria-current="true"] i{background:var(--red)}
+  @media(max-width:880px){main{grid-template-columns:1fr;padding:16px 12px}.deck{position:static}header img{height:60px}h1{font-size:1.2rem}}
 </style>
 </head>
 <body>
+<header>
+  <div>
+    <img src="assets/ysmen-emblem.png" alt="Y's Men International emblem">
+    <span>
+      <h1>Y's Men International</h1>
+      <p>Show music</p>
+    </span>
+  </div>
+</header>
 <main>
-  <section class="deck">
+  <section class="deck" aria-label="Now playing">
     <div class="screen"><div id="yt"></div></div>
-    <h1 id="title">Loading…</h1>
-    <div class="sub" id="note"></div>
-    <div class="clock" id="clock">0:00 / 0:00</div>
+    <p class="count" id="count"></p>
+    <h2 id="title">Loading…</h2>
+    <div class="info" id="info"></div>
+    <div class="clock"><b id="clock">0:00</b><span id="length"></span></div>
     <div class="bar"><i id="fill"></i></div>
-    <div class="row">
-      <button id="go" disabled>Play</button>
+    <div class="controls">
       <button id="prev">Previous</button>
+      <button id="go" disabled>Play</button>
       <button id="next">Next</button>
     </div>
-    <div class="row">
-      <label>Sound from
-        <select id="source">
-          <option value="song">Original songs</option>
-          <option value="event">The event video</option>
-        </select>
-      </label>
-      <label><input type="checkbox" id="autostop" checked> Stop at section end</label>
-      <label><input type="checkbox" id="fade" checked> Fade out</label>
-    </div>
-    <div class="box">
-      <b>Set the cut for this cue</b>
-      <small>Untick "Stop at section end", play, then press these at the right moment. Saved in this browser.</small>
-      <div class="row">
-        <button id="setStart">Start here</button>
-        <button id="setEnd">End here</button>
-        <button data-nudge="start,-1">Start −1s</button>
-        <button data-nudge="start,1">Start +1s</button>
-        <button data-nudge="end,-1">End −1s</button>
-        <button data-nudge="end,1">End +1s</button>
-        <button id="reset">Reset</button>
-      </div>
-      <div class="row">
-        <button id="export">Save cut list to file</button>
-        <label><button id="importBtn" type="button">Load cut list</button><input type="file" id="import" accept=".json" hidden></label>
-      </div>
-    </div>
-    <div class="sub row">Keys: Space = play / stop, ← → = previous / next</div>
+    <p class="next" id="upnext"></p>
+    <p class="keys">Space plays or stops. Arrow keys change song.</p>
   </section>
-  <ol id="list"></ol>
+  <ol id="list" aria-label="Running order"></ol>
 </main>
 
 <script>
-const EVENT_FILE = "Mlt5boHezGY";
-// from/to: seconds in the event video. song: local file of the original track.
+// parts: [start, end] seconds of the song that the show uses, in order.
 const CUES = [
-  {name:"Parudeyam Mariyame (entry)", info:"Rimi Tomy", from:18, to:327, song:"93zLUcCIQBw", parts:[[8.6,49]]},
-  {name:"Chembavu Punnellin Choro", info:"Salt N' Pepper, 2011", from:327, to:382, song:"gjRC5Mg_Zuk", parts:[[25.5,65.8]]},
-  {name:"Othiri Othiri Swapnangal", info:"Pranayavarnangal, 1998", from:382, to:427, song:"uwZEpHYtFKA", parts:[[25.6,56.4]]},
-  {name:"Ellarum Chollanu (fusion)", info:"Amrutham Gamaya, Music Mojo", from:427, to:488, song:"wiEAUMwVAjM", parts:[[17,71.3]]},
-  {name:"Karthaave Nee", info:"Christian Brothers, 2011", from:488, to:529, song:"AfOGnHyLqXY", parts:[[39.7,72.8]]},
-  {name:"Uyyaram Payyaram", info:"Kakshi: Amminippilla, 2019 · from “Chekkanangane nokki ninnathum”", from:529, to:557, song:"kYDMYNYHMRE", parts:[[60.9,81.5]]},
-  {name:"Manamariyunnolu", info:"Porinju Mariyam Jose, 2019", from:557, to:590, song:"bwYE4WHu83E", parts:[[45.2,55.2],[100.8,111.6]]},
-  {name:"Oru Madhura Kinavin (retro mix)", info:"Teja Bhai & Family, 2011", from:590, to:647, song:"uiKKHMuAmxE", parts:[[7.4,55.7]]},
-  {name:"Kunukku Penmaniye", info:"Mr. Butler, 2000", from:647, to:686, song:"I3uV_n7j58I", parts:[[38.2,63.7]]},
-  {name:"Enthathishayame", info:"Christian devotional", from:686, to:712, song:null}
+  {name:"Parudeyam Mariyame", info:"Rimi Tomy · Entry song", song:"93zLUcCIQBw", parts:[[8.6,49]]},
+  {name:"Chembavu Punnellin Choro", info:"Salt N' Pepper, 2011", song:"gjRC5Mg_Zuk", parts:[[25.5,65.8]]},
+  {name:"Othiri Othiri Swapnangal", info:"Pranayavarnangal, 1998", song:"uwZEpHYtFKA", parts:[[25.6,56.4]]},
+  {name:"Ellarum Chollanu", info:"Amrutham Gamaya, Music Mojo", song:"wiEAUMwVAjM", parts:[[17,71.3]]},
+  {name:"Karthaave Nee", info:"Christian Brothers, 2011", song:"AfOGnHyLqXY", parts:[[39.7,72.8]]},
+  {name:"Uyyaram Payyaram", info:"Kakshi: Amminippilla, 2019", song:"kYDMYNYHMRE", parts:[[60.9,81.5]]},
+  {name:"Manamariyunnolu", info:"Porinju Mariyam Jose, 2019", song:"bwYE4WHu83E", parts:[[45.2,55.2],[100.8,111.6]]},
+  {name:"Oru Madhura Kinavin", info:"Teja Bhai & Family, 2011", song:"uiKKHMuAmxE", parts:[[7.4,55.7]]},
+  {name:"Kunukku Penmaniye", info:"Mr. Butler, 2000", song:"I3uV_n7j58I", parts:[[38.2,63.7]]},
+  {name:"Enthathishayame", info:"Christian devotional", song:"Mlt5boHezGY", parts:[[686,712]]}
 ];
 
 const $ = id => document.getElementById(id);
-const KEY = "ammachi-cuts-v1";
-let cuts = {};
-try { cuts = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 let yt = null, ytFile = "", ytStart = 0;
 const state = () => yt ? yt.getPlayerState() : -1;
 const video = {
@@ -117,77 +114,64 @@ const video = {
   },
   get volume() { return yt ? yt.getVolume() / 100 : 1; },
   set volume(v) { yt?.setVolume(Math.round(v * 100)); },
-  get playbackRate() { return yt ? yt.getPlaybackRate() : 1; },
-  set playbackRate(r) { this.rate = r; yt?.setPlaybackRate(r); },
   play() {
-    // Play is only ever pressed to start a section from the top, so load it outright.
+    // Play is only ever pressed to start a song from the top, so load it outright.
     yt.loadVideoById({videoId: ytFile, startSeconds: ytStart});
-    yt.setPlaybackRate(this.rate);
+    // Pressed straight after choosing a song, the load can be lost and the
+    // video stays cued, so keep asking until it starts.
+    let tries = 0;
+    clearInterval(this.retry);
+    this.retry = setInterval(() => {
+      if (!running || state() === 1 || ++tries > 10) clearInterval(this.retry);
+      else if (state() === 5 || state() === -1) yt.playVideo();
+    }, 700);
     return Promise.resolve();
   },
-  pause() { yt?.pauseVideo(); }
+  pause() { clearInterval(this.retry); yt?.pauseVideo(); }
 };
 let index = 0, running = false, part = 0;
+const done = new Set();
 
 const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
-const sourceOf = i => ($("source").value === "song" && CUES[i].song) ? "song" : "event";
-
-// What to play for cue i: one or more [start, end] parts of one file, in order.
-// A saved cut moves the first start or the last end.
-function section(i) {
-  const c = CUES[i], src = sourceOf(i), saved = cuts[`${i}:${src}`] || {};
-  const base = src === "song" ? c.parts : [[c.from, c.to]];
-  const start = saved.start ?? base[0][0];
-  const end = Math.max(saved.end ?? base[base.length - 1][1], start + 1);
-  let parts = base.map(p => [...p]);
-  if (start >= parts[0][1] || end <= parts[parts.length - 1][0]) parts = [[start, end]];
-  parts[0][0] = start;
-  parts[parts.length - 1][1] = end;
-  const rate = src === "song" ? c.rate ?? 1 : 1;
-  const length = parts.reduce((sum, p) => sum + p[1] - p[0], 0) / rate;
-  return {src, file: src === "song" ? c.song : EVENT_FILE, parts, start, end, rate, length};
-}
-const describe = s => s.parts.map(p => `${fmt(p[0])}–${fmt(p[1])}`).join(" + ") + (s.rate === 1 ? "" : ` at ${s.rate}× speed`);
-
-function save() { try { localStorage.setItem(KEY, JSON.stringify(cuts)); } catch {} }
+const lengthOf = c => c.parts.reduce((sum, p) => sum + p[1] - p[0], 0) / (c.rate ?? 1);
 
 function renderList() {
   $("list").replaceChildren(...CUES.map((c, i) => {
-    const s = section(i), li = document.createElement("li"), b = document.createElement("button");
-    b.innerHTML = `<strong>${i+1}</strong><div></div><time></time>`;
-    const mid = b.children[1];
-    mid.append(c.name);
-    const info = document.createElement("span"); info.textContent = c.info; mid.append(info);
-    if (c.song) { const w = document.createElement("span"); w.className = "cut"; w.textContent = `Song cut ${describe(section(i).src === "song" ? s : {parts: c.parts, rate: c.rate ?? 1})}`; mid.append(w); }
-    if (!c.song) { const w = document.createElement("span"); w.textContent = "Plays from the event video"; mid.append(w); }
-    b.lastChild.textContent = `${fmt(c.from)}–${fmt(c.to)}`;
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.innerHTML = `<i>${i+1}</i><div><strong></strong><span></span></div><time>${fmt(lengthOf(c))}</time>`;
+    b.querySelector("strong").textContent = c.name;
+    b.querySelector("span").textContent = c.info;
     b.setAttribute("aria-current", i === index);
     b.onclick = () => { arm(i); b.blur(); };
+    li.className = done.has(i) ? "done" : "";
     li.append(b); return li;
   }));
 }
 
 function renderDeck() {
-  const s = section(index), c = CUES[index];
-  $("title").textContent = `${index+1}. ${c.name}`;
-  $("note").textContent = `${s.src === "song" ? "Original song" : "Event video"} · ${describe(s)}`;
+  const c = CUES[index];
+  $("count").textContent = `Song ${index+1} of ${CUES.length}`;
+  $("title").textContent = c.name;
+  $("info").textContent = c.info;
+  $("length").textContent = `of ${fmt(lengthOf(c))}`;
+  $("upnext").replaceChildren("Up next: ", Object.assign(document.createElement("strong"), {textContent: CUES[index+1]?.name ?? "End of show"}));
   $("go").textContent = running ? "Stop" : "Play";
   renderList();
 }
 
-// Load a cue and wait, so the announcer can talk before Play is pressed.
+// Load a song and wait, so the announcer can talk before Play is pressed.
 function arm(i) {
   index = (i + CUES.length) % CUES.length;
   running = false;
+  part = 0;
   video.pause();
-  const s = section(index);
-  if (video.getAttribute("src") !== s.file) video.src = s.file;
+  const c = CUES[index];
+  if (video.getAttribute("src") !== c.song) video.src = c.song;
   video.volume = 1;
   video.preservesPitch = false; // the show's speed-up raised the pitch too
-  video.defaultPlaybackRate = video.playbackRate = s.rate;
-  video.currentTime = s.start;
-  part = 0;
-  $("clock").textContent = `0:00 / ${fmt(s.length)}`;
+  video.defaultPlaybackRate = video.playbackRate = c.rate ?? 1;
+  video.currentTime = c.parts[0][0];
+  $("clock").textContent = "0:00";
   $("fill").style.width = "0";
   renderDeck();
 }
@@ -196,73 +180,46 @@ function go() {
   if (!yt) return;
   if (running) { arm(index); return; }
   video.volume = 1;
-  video.currentTime = section(index).start;
+  video.currentTime = CUES[index].parts[0][0];
   part = 0;
   running = true;
+  done.delete(index);
   video.play().catch(() => { running = false; renderDeck(); });
   renderDeck();
 }
 
 setInterval(() => {
   if (!running || video.paused && !video.ended) return;
-  const s = section(index), t = video.currentTime, last = part >= s.parts.length - 1;
-  const [from, to] = s.parts[Math.min(part, s.parts.length - 1)];
-  const before = s.parts.slice(0, part).reduce((sum, p) => sum + p[1] - p[0], 0);
-  const done = (before + Math.max(0, t - from)) / s.rate;
-  $("clock").textContent = `${fmt(done)} / ${fmt(s.length)}`;
-  $("fill").style.width = `${Math.min(100, done / s.length * 100)}%`;
-  if (!$("autostop").checked) return;
-  const left = (to - t) / s.rate;
-  if (last && $("fade").checked && left < 2) video.volume = Math.min(1, Math.max(0, left / 2));
-  if (left <= 0 && !last) video.currentTime = s.parts[++part][0];
-  else if (left <= 0 || video.ended) arm(index + 1);
+  const c = CUES[index], rate = c.rate ?? 1, last = part >= c.parts.length - 1;
+  const [from, to] = c.parts[part], t = video.currentTime, length = lengthOf(c);
+  const before = c.parts.slice(0, part).reduce((sum, p) => sum + p[1] - p[0], 0);
+  const elapsed = Math.min(length, (before + Math.max(0, t - from)) / rate);
+  $("clock").textContent = fmt(elapsed);
+  $("fill").style.width = `${elapsed / length * 100}%`;
+  const left = (to - t) / rate;
+  if (last && left < 2) video.volume = Math.min(1, Math.max(0, left / 2)); // fade out
+  if (left <= 0 && !last) video.currentTime = c.parts[++part][0];
+  else if (left <= 0 || video.ended) { done.add(index); arm(index + 1); }
 }, 100);
 
-function setPoint(which, value) {
-  const s = section(index), k = `${index}:${s.src}`;
-  cuts[k] = {...cuts[k], [which]: Math.max(0, Math.round(value * 10) / 10)};
-  // A new start past the old end would leave nothing to play, so drop that end.
-  if (which === "start" && cuts[k].end <= cuts[k].start) delete cuts[k].end;
-  save(); renderDeck();
-}
-
 $("go").onclick = e => { go(); e.target.blur(); };
-$("prev").onclick = () => arm(index - 1);
-$("next").onclick = () => arm(index + 1);
-$("source").onchange = e => { arm(index); e.target.blur(); };
-$("setStart").onclick = () => setPoint("start", video.currentTime);
-$("setEnd").onclick = () => setPoint("end", video.currentTime);
-document.querySelectorAll("[data-nudge]").forEach(b => b.onclick = () => {
-  const [which, d] = b.dataset.nudge.split(",");
-  setPoint(which, section(index)[which] + Number(d));
-});
-$("reset").onclick = () => { delete cuts[`${index}:${section(index).src}`]; save(); arm(index); };
-$("export").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(cuts, null, 2)], {type: "application/json"}));
-  a.download = "cut-list.json"; a.click(); URL.revokeObjectURL(a.href);
-};
-$("importBtn").onclick = () => $("import").click();
-$("import").onchange = async e => {
-  try { cuts = JSON.parse(await e.target.files[0].text()) || {}; save(); arm(index); }
-  catch { alert("That file is not a cut list."); }
-  e.target.value = "";
-};
+$("prev").onclick = e => { arm(index - 1); e.target.blur(); };
+$("next").onclick = e => { arm(index + 1); e.target.blur(); };
 document.addEventListener("keydown", e => {
-  if (e.target.matches("input,select,video")) return;
+  if (e.repeat) return;
   if (e.code === "Space") { e.preventDefault(); go(); }
-  if (e.code === "ArrowRight") $("next").click();
-  if (e.code === "ArrowLeft") $("prev").click();
+  if (e.code === "ArrowRight") arm(index + 1);
+  if (e.code === "ArrowLeft") arm(index - 1);
 });
 
-renderList();
+renderDeck();
 window.onYouTubeIframeAPIReady = () => {
   const player = new YT.Player("yt", {
-    videoId: EVENT_FILE,
+    videoId: CUES[0].song,
     playerVars: {rel: 0, playsinline: 1},
     events: {
       onReady: () => { yt = player; $("go").disabled = false; arm(0); },
-      onError: () => { running = false; renderDeck(); $("note").textContent = "YouTube will not play this song here. Try 'Sound from: The event video'."; }
+      onError: () => { running = false; renderDeck(); $("info").textContent = "YouTube will not play this song here."; }
     }
   });
 };
