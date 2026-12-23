@@ -268,6 +268,7 @@ setInterval(() => {
   else if (left <= 0 || video.ended) { done.add(index); arm(index + 1); }
 }, 100);
 
+$("thumb").onclick = () => { $("thumb").hidden = true; };
 $("go").onclick = e => { go(); e.target.blur(); };
 // Past either end there is nothing to move to, so leave the current song alone.
 const move = d => { if (CUES[index + d]) arm(index + d); };
