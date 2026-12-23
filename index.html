@@ -41,7 +41,10 @@
   #lines p{margin:0 0 .35em;padding:4px 14px;border-left:5px solid transparent;border-radius:6px;cursor:pointer}
   #lines p.read{color:#98a3b5}
   #lines p.here{border-left-color:var(--red);background:#fff1c2}
-  #lines .play{margin-top:1em;padding:12px;border:2px dashed var(--red);color:var(--red);font-weight:700;text-align:center}
+  #lines .play{display:block;width:100%;margin-top:1em;padding:16px;border:0;background:var(--red);color:#fff;font-weight:700;box-shadow:0 4px 0 #7d0b1f}
+  #lines .play:hover{background:#a30821}
+  #lines .play:active{transform:translateY(3px);box-shadow:0 1px 0 #7d0b1f}
+  body.live #lines .play{background:var(--deep);box-shadow:0 4px 0 #031a31}
   footer{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:18px;padding:10px 18px;background:var(--deep);color:#fff}
   body.live footer{background:#7d0b1f}
   .screen{width:200px;height:112px;background:#000;border-radius:8px;overflow:hidden}
@@ -193,7 +196,8 @@ function renderScript() {
     const heading = line.startsWith("### ");
     return Object.assign(document.createElement(heading ? "h3" : "p"), {textContent: heading ? line.slice(4) : line});
   });
-  nodes.push(Object.assign(document.createElement("p"), {className: "play", lang: "en", textContent: `▶ Play: ${CUES[index].name}`}));
+  nodes.push(Object.assign(document.createElement("button"), {className: "play", type: "button", lang: "en",
+    onclick: e => { e.currentTarget.blur(); go(); }}));
   $("lines").replaceChildren(...nodes);
   $("lines").lang = lang === "en" ? "ml-Latn" : "ml";
   $("lines").scrollTop = 0;
@@ -202,6 +206,8 @@ function renderScript() {
 function renderDeck() {
   const c = CUES[index];
   renderScript();
+  const play = $("lines").querySelector(".play");
+  play.textContent = `${running ? "■ Stop" : "▶ Play"}: ${c.name}`;
   document.body.classList.toggle("live", running);
   $("count").textContent = `Song ${index+1} of ${CUES.length}` + (running ? " · playing" : "");
   $("title").textContent = c.name;
