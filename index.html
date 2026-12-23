@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Y's Men International · Show Music</title>
 <link rel="icon" href="assets/ysmen-icon.png">
@@ -49,6 +50,42 @@
   li.done i{background:#8ea6c6}
   li button[aria-current="true"]{border-color:var(--red);background:#fff}
   li button[aria-current="true"] i{background:var(--red)}
+  body.scripted main{grid-template-columns:minmax(0,380px) minmax(0,1fr);max-width:1400px}
+  body.scripted header div{max-width:1400px}
+  @media(min-width:881px){
+    body.scripted header img{height:48px}
+    body.scripted header div{padding:6px 20px}
+    body.scripted h1{font-size:1.15rem}
+    body.scripted header p{font-size:.85rem;margin:0}
+    body.scripted main{padding-top:14px;padding-bottom:0}
+    body.scripted .side,body.scripted #script{height:calc(100vh - 100px)}
+  }
+  body.scripted .side{position:sticky;top:12px;align-self:start;height:calc(100vh - 24px);overflow:auto}
+  body.scripted .deck{position:static;margin-bottom:12px}
+  body.scripted li button{padding:7px 12px;margin-bottom:5px}
+  body.scripted li span{display:none}
+  body:not(.scripted) .side{display:contents}
+  body:not(.scripted) #script{display:none}
+  #script{position:sticky;top:12px;align-self:start;height:calc(100vh - 24px);display:flex;flex-direction:column;background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+  .tools{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:4px solid var(--red)}
+  .tools strong{flex:1;color:var(--blue)}
+  .tools button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:4px 14px}
+  #lines{flex:1;overflow:auto;padding:8px 28px 40vh;font-family:"Noto Sans Malayalam","Nirmala UI",Poppins,sans-serif;font-size:var(--size,26px);line-height:1.75}
+  #lines h3{font-size:.8em;color:#fff;background:var(--blue);border-radius:8px;padding:4px 14px;margin:1.4em 0 .6em}
+  #lines h3:first-child{margin-top:.4em}
+  #lines p{margin:0 0 .7em}
+  #lines .play{margin-top:1.2em;padding:10px 16px;border:2px dashed var(--red);border-radius:12px;color:var(--red);font-weight:700;text-align:center}
+  @media(max-width:880px){
+    body.scripted main{grid-template-columns:1fr}
+    body.scripted .side{display:contents}
+    body.scripted #script{position:static;height:auto;order:2}
+    body.scripted ol{order:3}
+    body.scripted .deck{order:1}
+    body.scripted .screen{display:none}
+    body.scripted .controls{position:fixed;left:0;right:0;bottom:0;z-index:2;margin:0;padding:10px;background:var(--deep)}
+    body.scripted{padding-bottom:90px}
+    #lines{overflow:visible;padding:8px 16px 24px;font-size:var(--size,21px)}
+  }
   @media(max-width:880px){main{grid-template-columns:1fr;padding:16px 12px}.deck{position:static}header img{height:60px}h1{font-size:1.2rem}}
 </style>
 </head>
@@ -63,6 +100,7 @@
   </div>
 </header>
 <main>
+  <div class="side">
   <section class="deck" aria-label="Now playing">
     <div class="screen"><div id="yt"></div></div>
     <p class="count" id="count"></p>
@@ -76,11 +114,21 @@
       <button id="next">Next</button>
     </div>
     <p class="next" id="upnext"></p>
-    <p class="keys">Space plays or stops. Arrow keys change song.</p>
+    <p class="keys">Space plays or stops. ← → change song. ↑ ↓ scroll the script.</p>
   </section>
   <ol id="list" aria-label="Running order"></ol>
+  </div>
+  <article id="script" aria-label="Announcer script">
+    <div class="tools">
+      <strong id="cuehint"></strong>
+      <button id="smaller" aria-label="Smaller text">A−</button>
+      <button id="bigger" aria-label="Bigger text">A+</button>
+    </div>
+    <div id="lines" lang="ml" tabindex="0"></div>
+  </article>
 </main>
 
+<script src="script.js"></script>
 <script>
 // parts: [start, end] seconds of the song that the show uses, in order.
 const CUES = [
@@ -97,6 +145,10 @@ const CUES = [
 ];
 
 const $ = id => document.getElementById(id);
+// script.js holds what the announcer says before each song. Without it the player works on its own.
+const SCRIPT = window.SCRIPT ?? null;
+document.body.classList.toggle("scripted", !!SCRIPT);
+let shown = -1, size = 26;
 let yt = null, ytFile = "", ytStart = 0;
 const state = () => yt ? yt.getPlayerState() : -1;
 const video = {
@@ -148,7 +200,23 @@ function renderList() {
   }));
 }
 
+function renderScript() {
+  if (!SCRIPT) return;
+  $("cuehint").textContent = running ? "Playing…" : `Read, then press Play for song ${index+1}`;
+  if (shown === index) return; // keep the announcer's place
+  shown = index;
+  const nodes = SCRIPT[index].split("\n\n").map(line => {
+    const heading = line.startsWith("### ");
+    return Object.assign(document.createElement(heading ? "h3" : "p"), {textContent: heading ? line.slice(4) : line});
+  });
+  nodes.push(Object.assign(document.createElement("p"), {className: "play", lang: "en", textContent: `▶ Play: ${CUES[index].name}`}));
+  $("lines").replaceChildren(...nodes);
+  $("lines").scrollTop = 0;
+  if (matchMedia("(max-width:880px)").matches) window.scrollTo(0, 0);
+}
+
 function renderDeck() {
+  renderScript();
   const c = CUES[index];
   $("count").textContent = `Song ${index+1} of ${CUES.length}`;
   $("title").textContent = c.name;
@@ -205,7 +273,13 @@ setInterval(() => {
 $("go").onclick = e => { go(); e.target.blur(); };
 $("prev").onclick = e => { arm(index - 1); e.target.blur(); };
 $("next").onclick = e => { arm(index + 1); e.target.blur(); };
+for (const [id, step] of [["smaller", -2], ["bigger", 2]])
+  $(id).onclick = () => { size = Math.min(48, Math.max(16, size + step)); $("lines").style.setProperty("--size", size + "px"); };
 document.addEventListener("keydown", e => {
+  if (SCRIPT && (e.code === "ArrowDown" || e.code === "ArrowUp") && e.target !== $("lines")) {
+    e.preventDefault();
+    $("lines").scrollBy({top: e.code === "ArrowDown" ? 120 : -120, behavior: "smooth"});
+  }
   if (e.repeat) return;
   if (e.code === "Space") { e.preventDefault(); go(); }
   if (e.code === "ArrowRight") arm(index + 1);
