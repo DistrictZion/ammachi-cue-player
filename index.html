@@ -88,6 +88,8 @@
     <button data-lang="ml">മലയാളം</button>
     <button data-lang="en">Manglish</button>
   </div>
+  <button id="mp3s" title="Choose the ten MP3 files to play without ads">Add MP3s</button>
+  <input id="files" type="file" accept=".mp3,audio/mpeg" multiple hidden>
   <button id="smaller" aria-label="Smaller text" title="Smaller text">A−</button>
   <button id="bigger" aria-label="Bigger text" title="Bigger text">A+</button>
 </header>
@@ -126,25 +128,33 @@ const CUES = [
   {name:"Enthathishayame", info:"Christian devotional", song:"Mlt5boHezGY", parts:[[686,712]]}
 ];
 
+// Play the ready-cut MP3 for cue i in place of the original song.
+const useClip = (i, url, seconds) => Object.assign(CUES[i], {song: url, parts: [[0, seconds]], rate: 1, clip: true});
+CUES.forEach(c => c.yt = c.song);
+
 const $ = id => document.getElementById(id);
 let yt = null, ytFile = "", ytStart = 0;
 const state = () => yt ? yt.getPlayerState() : -1;
+// An added MP3 plays through this element; without one the cue plays through YouTube.
+const audio = new Audio(), isClip = () => ytFile.startsWith("blob:");
 const video = {
   getAttribute: () => ytFile,
-  set src(id) { ytFile = id; },
-  get paused() { return state() !== 1 && state() !== 3; },
-  get ended() { return state() === 0; },
-  get currentTime() { return state() === 5 || state() === -1 ? ytStart : yt.getCurrentTime(); },
+  set src(id) { ytFile = id; if (isClip()) audio.src = id; else audio.pause(); },
+  get paused() { return isClip() ? audio.paused : state() !== 1 && state() !== 3; },
+  get ended() { return isClip() ? audio.ended : state() === 0; },
+  get currentTime() { return isClip() ? audio.currentTime : state() === 5 || state() === -1 ? ytStart : yt.getCurrentTime(); },
   set currentTime(t) {
+    if (isClip()) { audio.currentTime = t; return; }
     const same = t === ytStart && ytFile === yt?.getVideoData().video_id;
     ytStart = t;
     if (!yt || same && this.paused) return;
     if (this.paused) yt.cueVideoById({videoId: ytFile, startSeconds: t});
     else yt.seekTo(t, true);
   },
-  get volume() { return yt ? yt.getVolume() / 100 : 1; },
-  set volume(v) { yt?.setVolume(Math.round(v * 100)); },
+  get volume() { return isClip() ? audio.volume : yt ? yt.getVolume() / 100 : 1; },
+  set volume(v) { if (isClip()) audio.volume = v; else yt?.setVolume(Math.round(v * 100)); },
   play() {
+    if (isClip()) return audio.play();
     // Play is only ever pressed to start a song from the top, so load it outright.
     yt.loadVideoById({videoId: ytFile, startSeconds: ytStart});
     // Pressed straight after choosing a song, the load can be lost and the
@@ -157,7 +167,7 @@ const video = {
     }, 700);
     return Promise.resolve();
   },
-  pause() { clearInterval(this.retry); yt?.pauseVideo(); }
+  pause() { clearInterval(this.retry); audio.pause(); yt?.pauseVideo(); }
 };
 let lang = "ml";
 try { lang = localStorage.getItem("script-lang") || "ml"; } catch {}
@@ -217,7 +227,7 @@ function renderDeck() {
   $("next").disabled = index === CUES.length - 1;
   $("count").textContent = `Song ${index+1} of ${CUES.length}` + (running ? " · playing" : "");
   $("title").textContent = c.name;
-  $("thumb").src = `https://i.ytimg.com/vi/${c.song === "Mlt5boHezGY" ? "VONNqTTtEB4" : c.song}/mqdefault.jpg`;
+  $("thumb").src = `https://i.ytimg.com/vi/${c.yt === "Mlt5boHezGY" ? "VONNqTTtEB4" : c.yt}/mqdefault.jpg`;
   $("info").textContent = c.info;
   $("length").textContent = fmt(lengthOf(c));
   $("go").textContent = running ? "■ Stop" : "▶ Play";
@@ -243,7 +253,7 @@ function arm(i) {
 }
 
 function go() {
-  if (!yt) return;
+  if (!yt && !CUES[index].clip) return;
   if (running) { arm(index); return; }
   video.volume = 1;
   video.currentTime = CUES[index].parts[0][0];
@@ -263,7 +273,7 @@ setInterval(() => {
   $("clock").textContent = fmt(elapsed);
   $("fill").style.width = `${elapsed / length * 100}%`;
   const left = (to - t) / rate;
-  if (last && left < 2) video.volume = Math.min(1, Math.max(0, left / 2)); // fade out
+  if (last && left < 2 && !c.clip) video.volume = Math.min(1, Math.max(0, left / 2)); // fade out
   if (left <= 0 && !last) video.currentTime = c.parts[++part][0];
   else if (left <= 0 || video.ended) { done.add(index); arm(index + 1); }
 }, 100);
@@ -303,12 +313,45 @@ document.addEventListener("keydown", e => {
 
 setLang(lang);
 renderDeck();
+
+// MP3s chosen on this device, matched to cues by their leading number and remembered.
+const added = new Set();
+const db = new Promise((ok, no) => {
+  const open = indexedDB.open("show-music", 1);
+  open.onupgradeneeded = () => open.result.createObjectStore("mp3");
+  open.onsuccess = () => ok(open.result);
+  open.onerror = () => no(open.error);
+});
+function addClip(i, file) {
+  const url = URL.createObjectURL(file), probe = new Audio(url);
+  probe.onloadedmetadata = () => {
+    useClip(i, url, probe.duration);
+    added.add(i);
+    $("mp3s").textContent = `MP3s ${added.size}/${CUES.length}`;
+    if (i === index && !running) { $("go").disabled = false; arm(index); } else renderList();
+  };
+}
+$("mp3s").onclick = e => { $("files").click(); e.target.blur(); };
+$("files").onchange = async () => {
+  for (const file of $("files").files) {
+    const i = parseInt(file.name, 10) - 1;
+    if (!CUES[i]) continue;
+    addClip(i, file);
+    try { (await db).transaction("mp3", "readwrite").objectStore("mp3").put(file, i); } catch {}
+  }
+};
+db.then(d => {
+  d.transaction("mp3").objectStore("mp3").openCursor().onsuccess = e => {
+    const at = e.target.result;
+    if (at) { addClip(at.key, at.value); at.continue(); }
+  };
+});
 window.onYouTubeIframeAPIReady = () => {
   const player = new YT.Player("yt", {
-    videoId: CUES[0].song,
+    videoId: CUES[0].yt, // song may already be a saved MP3
     playerVars: {rel: 0, playsinline: 1},
     events: {
-      onReady: () => { yt = player; $("go").disabled = false; arm(0); },
+      onReady: () => { yt = player; $("go").disabled = false; if (!running) arm(index); },
       onError: () => { running = false; renderDeck(); $("info").textContent = "YouTube will not play this song here."; }
     }
   });
