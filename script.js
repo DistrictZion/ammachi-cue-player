@@ -299,3 +299,295 @@ Get ready for a holy performance by our very own അഞ്ച് അമ്മച
 
 Ladies and Gentlemen... The one and only FIVE AMMACHIES!`
 ];
+
+// The same lines in Manglish, paragraph for paragraph.
+window.SCRIPT_MANGLISH = [
+`### Gambheeramaya Thudakkam
+
+Ladies and Gentlemen...
+
+Get ready for a holy performance by our very own Anju Ammachees!
+
+Jolly Ammayi, Geetha Ammayi, Priya Ammayi, Anju Ammayi, Anitha Ammayi!
+
+Panchapandavanmarekkurichu kettittundu. Panchabhoothangalekkurichu padichittundu. Panchasara illatha chaaya kudichu jeevitham thanne maduthittundu.
+
+Pakshe ithupoloru anju avatharangale orumichu kaanaan ningalkku ithuvare bhagyam kittiyittundakilla!
+
+Peru kettaal panchasara koodum... prakadanam kandaal pressure-um sugar-um orumichu koodum!
+
+Ivar anju perum orumichu vediyil ethiyaal devalokathu polum alarm muzhangumennanu kelkkunnathu!
+
+Itha varunnu... aadyamayi nammude swantham Anju Ammachees!
+
+Anju ammayimaarkkum ee sadassilekku hridayam niranja swagatham!`,
+`### Ammayimaarekkurichulla Aamukham
+
+Ayyo! Avarude dance-um varavum kandappol ningal vicharicho ivar valiya snehathilum aikyathilum kazhiyunnavaraanennu?
+
+Enkil aa thettidharana ippol thanne maattikkoloo!
+
+Anju perum thammil kandu kooda ennaanu naattile adakkam parachil. Kushumbu, kunjayma, paradooshanam... ithokkeyaanu ivarude pradhaana vinodangal!
+
+Pakshe neril kandaalo...
+
+"Ente chakkare... ente thene... ente panchaara kutta..."
+
+Ennaal puram thirinjaal oronnarudeyum kuttapathram ready!
+
+Onnichirangiyaal power! Pirinju poyaal parasparam fire!
+
+Enthaayaalum ee anju pereyum orumichu kittiyathu nammude club-inte oru mahabhagyam thanneyaanu!
+
+Ini adhikam samayam kalayaathe ee apoorva prathibhakale ororutharayayi parichayappedaam.
+
+### Oro Ammayiyudeyum Entry
+
+### Onnaamathe Avatharam – Priya Ammayi
+
+Aadyamayi nammude Anchalummoodinte swantham Priya Ammayiye vilikkaam!
+
+Aishwarya Rai-yekkaal sundariyaanu thaanennu swayam vishwasikkunna oru mahaprathibha!
+
+Aa vishwaasathinu Ajayan Maamante poorna pinthunayumundu!
+
+Miss Universe malsarathil pankedukkaan avasaram kittiyirunnenkil lokasundari pattam India-yil thanne ninnene ennaanu ammayiyude uracha vishwasam!
+
+Aabharanangalodulla premam athraykkaanu. Swarnam kandaal kannu thilangum, kada kandaal kaalukalkku brake kittilla!
+
+Vaangi vaangi kudumbathinte saampathika bhadrathaykku cheriyoru velluvili uyarthiyappol swanthamayi online business-um thudangi!
+
+Ini veettile swarnam vittittaano business thudangiyathu, atho business thudangiyathu swarnam vaangaanaano ennu Ajayan Maamanodu thanne chodikkanam!
+
+Itha varunnu... Anchalummoodinte swantham soundarya raani... swarna raani... Priya Ammayi!
+
+### Randaamathe Avatharam – Jolly Ammayi
+
+Aduthathayi Thattamalayude swantham nritha vismayam... Jolly Ammayi!
+
+Classical dance-il birudam eduthittulla mahathi!
+
+Pakshe Jolly Ammayi nritham thudangiyaal kaanikalkku oru samshayam maathram...
+
+Ithu Bharathanatyam aano? Mohiniyattam aano? Atho puthiya valla dance item-um kandupidichathaano?
+
+Avasaanam kaanikalkku manassilaakunnathu onnu maathram... kayyadikkaathe rakshayilla!
+
+Bharathanatyathinteyum Mohiniyattathinteyum maathramalla, kaaluthennalinteyum mukhabhaavangaludeyum raajniyaanu nammude Jolly Ammayi!
+
+Nritham cheyyumbol kaalukalkku enthaanu sambhavikkunnathennu chodikkaruthu. Athu oru kalaakaariyude swakaarya kaaryamaanu!
+
+Itha varunnu... Thattamalayude dancing queen... Theyyam Theyyam Jolammayi!
+
+### Moonnaamathe Avatharam – Geetha Ammayi
+
+Ini varunnathu Ranni-kkaarude swantham social media sensation... Geetha Ammayi!
+
+Kandathum kettathum kaanaathathum kelkkaathathum vare reels aakki naattukaarude samaadhaanam keduthunna mahathi!
+
+Followers 100 thikanjittillenkilum celebrity style-inu oru kuravumilla!
+
+Veettil aarenkilum thummiyaal polum athinte reel idaan saadhyathayundu!
+
+Naattile ella visheshangalum ariyaam. Ariyaatha visheshangal undenkil athu undaakki ariyaanum ariyaam!
+
+Swayam prakhyaapitha celebrity... paradooshana committee-yude sthiram adhyaksha... reels-ukalude raani!
+
+Itha varunnu... Ranni-yude swantham social media queen... Geetha Ammayi!
+
+### Naalaamathe Avatharam – Anju Ammayi
+
+Ini aaraanennalle?
+
+Adoorinte ponnomana puthri... nammude swantham Anju Ammayi!
+
+Athisambanna... athilere jaada... athinekkaal valiya aathmavishwasam!
+
+Anju Ammayikku oru prathyeka kazhivundu. Paattu paadaan thudangiyaal shruthiyum thaalavum jeevanum kondu randu vazhikku odum!
+
+Mikacha gaayikayaanennaanu ammayiyude swantham certificate!
+
+Aa certificate nalkiyathaaraanennu chodichaal utharam: Anju Ammayi thanne!
+
+Paattu kelkkaan thudangiyaal ayalvaasikalkku bhakthi koodum. Kaaranam avar pettennu daivathe vilikkaan thudangum!
+
+Itha varunnu... shruthiyude shathru... thaalathinte pediswapnam... Adoorinte swantham Anju Ammayi!
+
+### Anchaamathe Avatharam – Anitha Ammayi
+
+Avasaanamaayi varunnathu nammude Kollam Women's College-inte orukaalathe pediswapnam!
+
+Paattilum disco-yilum orupole mikavu theliyicha... Sreevalsan Chettante swantham kettiyol... Anitha Ammayi!
+
+Pusthakam thurakkunnathinu mumbe kuttikalude muttidippikkunna karkkashakkaariyaaya adhyaapika!
+
+Ammayi kanakku padippichaal ethu kazhuthaykkum kanakku padikkumathre!
+
+Pakshe ithuvare oru kazhuthayum pareeksha ezhuthi pass aayathaayi sthireekaranamilla!
+
+Class-il kuttikalkku pedi... veettil Sreevalsan Chettanu pedi... stage-il mike-inu polum pedi!
+
+Itha varunnu... Kollam Women's College-inte raani... kanakkinte kaalan... nammude swantham Anitha Ammayi!
+
+### Ammayimaarumaayulla Chodyothara Paripaadi
+
+Ini ee anju perudeyum oru prathyekatha parayaam.
+
+Enthu chodichaalum marupadi paattinte roopathil maathrame parayoo!
+
+Samsaarikkaan paranjaal paattu... paattu paadaan paranjaal dance... dance cheyyaan paranjaal enthaakum ennariyilla!
+
+Enthaayaalum namukkonnu pareekshichu nokkaam.
+
+### Chodyam 1 – Soundaryathinte Rahasyam
+
+Ammayimaare...
+
+Aadyam oru kaaryam parayatte. Ee chuvanna saree-yum pacha blouse-um ningalkku sharikkum nannaayi cherunnundu.
+
+Sathyam paranjaal ee praayathilum ithrayum soundaryam kaathu sookshikkunna ningale sammathikkanam!
+
+Njangalkkokke oru samshayamundu. Ee soundaryathinte rahasyam enthaanu?
+
+Vilakoodiya cream aano? Beauty parlour aano? Atho veettile ammaavanmaare pedippichulla jeevitham aano?
+
+Onnu paattiloode paranju tharaamo?`,
+`Ayyo! Ithaayirunno soundaryathinte rahasyam!
+
+Appol beauty parlour-il pokunnathilum nallathu bharthaavine kondu paattu paadikkunnathaanalle!
+
+### Chodyam 2 – Kaumaarakkaalam
+
+Oho... kollaam!
+
+Ini oru swakaarya chodyam chodikkatte.
+
+Namukkorikkalum marakkaan kazhiyaatha oru kaalaghattamaanallo kaumaaram!
+
+Annu ningal ororutharum naattile sundarimaaraayirunnu ennu kettittundu.
+
+Annu ningale kaanaan cheruppakkaar vari ninnirunno?
+
+Atho ningal oraale kandaal baakkiyullavarellaam odiyirunno?
+
+Ningalude kaumaarakkaalathekkurichu oru paattiloode parayaamo?`,
+`Ayyo! Ithrayum sambhavangalokke undaayirunno?
+
+Annu naattil pranayathinu kshaamamillaayirunnu ennu manassilaayi. Pakshe ammaavanmaarkku annu ithonnum ariyillaayirunnallo!
+
+### Chodyam 3 – Aadyamayi Ammaavanmaare Kandappol
+
+Shari... aduthha chodyam.
+
+Aadyamayi ningalude ammaavanmaar ningale kaanaan vannappol avare kandittu enthaanu thonniyathu?
+
+"Iyaale kettiyaal jeevitham rakshappedum" ennaayirunno?
+
+Atho "Daivame, iyaale thanneyaano enikku kittiyathu?" ennaayirunno?
+
+Aadya kaazhchayile aa pranayaanubhavam onnu paadaamo?`,
+`Enthaa oru naanam!
+
+Appol aadya kaazhchayil thanne entho oru theeppori veenittundu!
+
+Ammaavanmaarkkum entho thonnikkaanum. Pakshe aa thonnal innum nilanilkkunnundo ennathaanu aduthha chodyam!
+
+### Chodyam 4 – Pranayavum Vivaahavum
+
+Oho... appol vittukodukkaan thayyaaraayirunnilla alle!
+
+Anju perum ororutharudeyum ammaavanmaare engane okkeyo valacheduthalle?
+
+Allenkil ammaavanmaar swamedhayaa veenathaano?
+
+Ini oru kaaryam parayoo...
+
+Aa pranayam avasaanam vivaahathil chennu avasaanicho? Atho ammaavanmaarkku rakshappedaan kazhiyaathe vivaaham kazhikkendi vannathaano?`,
+`Athu kalakki!
+
+Appol pranayathinte kaaryathil anju perum pulikalaayirunnu ennu manassilaayi.
+
+Ini ammaavanmaarude bhaagathu ninnu oru saakshimozhi kittiyaal maathrame ee case poornamaakoo!
+
+### Chodyam 5 – Vivaaha Sheshamulla Abhipraayam
+
+Shari... ini ettavum pradhaanappetta chodyam!
+
+Vivaahathinu mumbu ningalekkurichu ammaavanmaarkku enthaayirunnu abhipraayam?
+
+"Ente ponne... ente thankakkudame..." ennokkeyaayirunno?
+
+Appol vivaaham kazhinju kurachu naal kazhinjappol abhipraayathil enthenkilum maattamundaayo?
+
+"Ente jeevitham thakarthavale..." ennokkeyaayo?
+
+Athu oru paattiloode parayoo!`,
+`Ayyo! Appol vivaahathinu mumbum sheshavum abhipraayathil valiya maattamonnum illennu manassilaayi!
+
+Ammaavanmaarude kshamayum sahanashakthiyum sammathikkanam!
+
+Avarkku prathyeka award kodukkendi varum!
+
+### Chodyam 6 – Daampathya Jeevithathinte Rahasyam
+
+Ammayimaare...
+
+Ithrayum varshangal kazhinjittum ningal anju perum ithrayum santhoshathode jeevikkunnathinte rahasyam enthaanu?
+
+Bharthaakkanmaare snehichittaano?
+
+Avare anusarichittaano?
+
+Atho avar parayunnathellaam kelkkaathathukondaano?
+
+Santhushta kudumba jeevithathinte rahasyam oru paattiloode paranju tharoo!`,
+`Oho! Ippol manassilaayi!
+
+Veettil samaadhaanam venamenkil ammayimaar parayunnathu ammaavanmaar kelkkanam. Ammaavanmaar parayunnathu ammayimaar kelkkenda kaaryamilla!
+
+Ithaanu anju perudeyum vijaya manthram!
+
+### Chodyam 7 – Mattu Dampathikalkkulla Upadesham
+
+Ammayimaare...
+
+Ningal jeevithathil ithrayum anubhava sampathullavaraanallo.
+
+Ivide irikkunna mattu couples-inum santhoshakaramaaya kudumba jeevitham nayikkaan enthenkilum upadesham kodukkaanundo?
+
+Prathyekichu puthiyathaayi vivaaham kazhichavarkkum vivaaham kazhikkaan pokunnavarkkum oru nalla sandesham nalkaamo?`,
+`Adipoli!
+
+Ee upadesham kettittu ivide irikkunna ammaavanmaarkku cheriyoru pedi thonniyittundaakum!
+
+### Chodyam 8 – Club Angangalodu
+
+Avasaanamaayi nammude club-ile ella angangalodum oru kaaryam parayanam.
+
+Nammal ellaavarum snehathilum saahodaryathilum orumayilum kazhiyunnavaraanallo.
+
+Appol nammude club-inte aikyam kooduthal shakthippeduthaan ee anju ammayimaarkku enthaanu parayaanullathu?
+
+Oru nalla sandesham paattiloode nalkaamo?`,
+`### Avasaanathe Kidilan Comedy Closing
+
+Adipoli! Adipoli!
+
+Anju perudeyum prakadanam kandappol oru kaaryam vyakthamaayi.
+
+Ivarkku praayam koodiyittilla... anubhavam maathramaanu koodiyirikkunnathu!
+
+Nritham kandappol kalaakaarikal... paattu kettappol gaayikamaar... marupadi kettappol naattukaarkku puthiyoru anubhavam!
+
+Enthaayaalum ee anju ammayimaarkkum oru big salute!
+
+Oru kaaryam koodi parayatte...
+
+Ee paripaadi kazhinju veettil pokumbol aarum parasparam kuttam parayaruthu. Prathyekichu innathe paripaadiyil paranja kaaryangal veettile ammaavanmaarude cheviyil ethikkaruthu!
+
+Kaaranam ee skit ivide avasaanikkum... pakshe athinte prathyaaghaathangal chila veedukalil aduthha aazhcha vare thudarum!
+
+Orikkal koodi nammude swantham anju ammayimaarkku oru valiya kayyadi!
+
+Ladies and Gentlemen... The one and only FIVE AMMACHIES!`
+];

@@ -8,125 +8,100 @@
 <link rel="icon" href="assets/ysmen-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
 <style>
-  :root{--blue:#00529b;--deep:#063a6b;--red:#c30a28;--gold:#ffd200;--ink:#14233a;--mute:#56667d;--line:#d8e1ee;--bg:#eef3fa}
+  :root{--blue:#00529b;--deep:#062f57;--red:#c30a28;--gold:#ffd200;--ink:#14233a;--mute:#5a6b83;--line:#dbe3ef;--paper:#fffdf8;--bg:#eef3fa}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Poppins,"Segoe UI",system-ui,sans-serif}
-  header{background:#fff;border-bottom:6px solid var(--red);box-shadow:0 6px 0 var(--blue);margin-bottom:6px}
-  header div{display:flex;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:12px 20px}
-  header img{height:84px;width:auto}
-  h1{margin:0;font-size:1.6rem;line-height:1.2;color:var(--blue)}
-  header p{margin:2px 0 0;color:var(--red);font-weight:600}
-  main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;max-width:1180px;margin:0 auto;padding:24px 20px}
-  .deck{position:sticky;top:16px;align-self:start;background:var(--deep);color:#fff;border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(6,58,107,.25)}
-  .screen{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
-  .screen iframe{display:block;width:100%;height:100%;border:0}
-  .count{margin:16px 0 0;color:var(--gold);font-weight:600}
-  h2{margin:2px 0;font-size:1.7rem;line-height:1.25;text-wrap:balance}
-  .info{color:#c4d6ec;min-height:1.45em}
-  .clock{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-variant-numeric:tabular-nums}
-  .clock b{font-size:3.4rem;line-height:1.1}
-  .clock span{color:#c4d6ec}
-  .bar{height:10px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:var(--gold)}
-  button{font:inherit;cursor:pointer;border-radius:12px}
+  body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);color:var(--ink);font:16px/1.45 Poppins,"Segoe UI",system-ui,sans-serif}
+  button{font:inherit;cursor:pointer;border-radius:10px}
   button:disabled{opacity:.5;cursor:wait}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  .controls{display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:10px;margin-top:16px}
-  .controls button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:12px}
-  .controls button:hover{background:rgba(255,255,255,.12)}
-  .controls #go{background:var(--red);border-color:var(--red);font-size:1.5rem;font-weight:700;padding:16px}
-  .controls #go:hover{background:#a30821}
-  .next{margin:14px 0 0;color:#c4d6ec}
-  .next strong{color:#fff}
-  .keys{margin:8px 0 0;font-size:.82rem;color:#9fb8d6}
-  ol{list-style:none;margin:0;padding:0}
-  li button{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;width:100%;margin-bottom:8px;padding:12px 14px;text-align:left;background:#fff;color:var(--ink);border:2px solid transparent}
-  li button:hover{border-color:var(--line)}
-  li i{display:grid;place-items:start center;width:40px;height:35px;padding-top:2px;font-style:normal;font-weight:700;color:#fff;background:var(--blue);clip-path:polygon(0 0,100% 0,50% 100%)}
-  li span{display:block;font-size:.85rem;color:var(--mute)}
-  li strong{font-weight:600}
-  li time{font-variant-numeric:tabular-nums;color:var(--mute)}
-  li.done button{background:#e3eaf5}
-  li.done i{background:#8ea6c6}
-  li button[aria-current="true"]{border-color:var(--red);background:#fff}
+  header{display:flex;align-items:center;gap:12px;padding:6px 18px;background:#fff;border-bottom:4px solid var(--red);box-shadow:0 4px 0 var(--blue);margin-bottom:4px}
+  header img{height:46px}
+  h1{margin:0;flex:1;font-size:1.1rem;color:var(--blue)}
+  h1 span{color:var(--red);font-weight:600;margin-left:8px}
+  header button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:4px 14px}
+  .lang{display:flex}
+  .lang button{border-radius:0}
+  .lang button:first-child{border-radius:10px 0 0 10px;border-right:0}
+  .lang button:last-child{border-radius:0 10px 10px 0}
+  header .lang button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  main{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:0}
+  ol{list-style:none;margin:0;padding:10px;overflow:auto;border-right:1px solid var(--line);background:#f7f9fd}
+  li button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;margin-bottom:4px;padding:8px 10px;text-align:left;background:transparent;border:2px solid transparent;color:var(--ink)}
+  li button:hover{background:#fff}
+  li i{display:grid;place-items:start center;width:30px;height:27px;font-style:normal;font-size:.8rem;font-weight:700;color:#fff;background:var(--blue);clip-path:polygon(0 0,100% 0,50% 100%)}
+  li strong{display:block;font-weight:600;font-size:.9rem;line-height:1.3}
+  li span{display:block;font-size:.75rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  li time{font-size:.8rem;color:var(--mute);font-variant-numeric:tabular-nums}
+  li.done{opacity:.5}
+  li button[aria-current="true"]{background:#fff;border-color:var(--red)}
   li button[aria-current="true"] i{background:var(--red)}
-  body.scripted main{grid-template-columns:minmax(0,380px) minmax(0,1fr);max-width:1400px}
-  body.scripted header div{max-width:1400px}
-  @media(min-width:881px){
-    body.scripted header img{height:48px}
-    body.scripted header div{padding:6px 20px}
-    body.scripted h1{font-size:1.15rem}
-    body.scripted header p{font-size:.85rem;margin:0}
-    body.scripted main{padding-top:14px;padding-bottom:0}
-    body.scripted .side,body.scripted #script{height:calc(100vh - 100px)}
-  }
-  body.scripted .side{position:sticky;top:12px;align-self:start;height:calc(100vh - 24px);overflow:auto}
-  body.scripted .deck{position:static;margin-bottom:12px}
-  body.scripted li button{padding:7px 12px;margin-bottom:5px}
-  body.scripted li span{display:none}
-  body:not(.scripted) .side{display:contents}
-  body:not(.scripted) #script{display:none}
-  #script{position:sticky;top:12px;align-self:start;height:calc(100vh - 24px);display:flex;flex-direction:column;background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden}
-  .tools{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:4px solid var(--red)}
-  .tools strong{flex:1;color:var(--blue)}
-  .tools button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:4px 14px}
-  #lines{flex:1;overflow:auto;padding:8px 28px 40vh;font-family:"Noto Sans Malayalam","Nirmala UI",Poppins,sans-serif;font-size:var(--size,26px);line-height:1.75}
-  #lines h3{font-size:.8em;color:#fff;background:var(--blue);border-radius:8px;padding:4px 14px;margin:1.4em 0 .6em}
-  #lines h3:first-child{margin-top:.4em}
-  #lines p{margin:0 0 .7em}
-  #lines .play{margin-top:1.2em;padding:10px 16px;border:2px dashed var(--red);border-radius:12px;color:var(--red);font-weight:700;text-align:center}
+  #lines{overflow:auto;background:var(--paper);padding:14px max(20px,calc((100% - 900px)/2)) 45vh;font-family:"Noto Sans Malayalam","Nirmala UI",Poppins,sans-serif;font-size:var(--size,28px);line-height:1.7}
+  #lines h3{display:table;margin:1.2em 0 .5em;padding:3px 16px;font-size:.72em;color:#fff;background:var(--blue);border-radius:99px}
+  #lines h3:first-child{margin-top:0}
+  #lines p{margin:0 0 .35em;padding:4px 14px;border-left:5px solid transparent;border-radius:6px;cursor:pointer}
+  #lines p.read{color:#98a3b5}
+  #lines p.here{border-left-color:var(--red);background:#fff1c2}
+  #lines .play{margin-top:1em;padding:12px;border:2px dashed var(--red);color:var(--red);font-weight:700;text-align:center}
+  footer{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:18px;padding:10px 18px;background:var(--deep);color:#fff}
+  body.live footer{background:#7d0b1f}
+  .screen{width:200px;height:112px;background:#000;border-radius:8px;overflow:hidden}
+  .screen iframe{display:block;width:100%;height:100%;border:0}
+  .now .count{margin:0;font-size:.8rem;color:var(--gold);font-weight:600}
+  h2{margin:0;font-size:1.25rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .info{font-size:.82rem;color:#c4d6ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .time{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+  .time b{font-size:1.7rem;line-height:1.2}
+  .time span{font-size:.85rem;color:#c4d6ec}
+  .bar{flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--gold)}
+  .controls{display:flex;align-items:stretch;gap:8px}
+  .controls button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:10px 16px}
+  .controls #go{min-width:200px;background:var(--red);border-color:var(--red);font-size:1.7rem;font-weight:700;padding:18px 28px}
+  body.live .controls #go{background:#fff;border-color:#fff;color:#7d0b1f}
   @media(max-width:880px){
-    body.scripted main{grid-template-columns:1fr}
-    body.scripted .side{display:contents}
-    body.scripted #script{position:static;height:auto;order:2}
-    body.scripted ol{order:3}
-    body.scripted .deck{order:1}
-    body.scripted .screen{display:none}
-    body.scripted .controls{position:fixed;left:0;right:0;bottom:0;z-index:2;margin:0;padding:10px;background:var(--deep)}
-    body.scripted{padding-bottom:90px}
-    #lines{overflow:visible;padding:8px 16px 24px;font-size:var(--size,21px)}
+    main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+    ol{display:flex;gap:6px;padding:6px;border-right:0;border-bottom:1px solid var(--line)}
+    li button{grid-template-columns:30px;margin:0;padding:6px}
+    li button div,li button time{display:none}
+    header{gap:6px;padding:6px 8px}header img{height:36px}h1{font-size:0}header button{padding:4px 8px;font-size:.85rem}
+    #lines{font-size:var(--size,21px);padding-left:8px;padding-right:8px}
+    footer{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px}
+    .screen{width:96px;height:64px}
+    h2{font-size:1rem}.info{display:none}.time b{font-size:1.2rem}
+    .controls{grid-column:1/-1}
+    .controls #go{flex:1;min-width:0;padding:10px;font-size:1.3rem}
   }
-  @media(max-width:880px){main{grid-template-columns:1fr;padding:16px 12px}.deck{position:static}header img{height:60px}h1{font-size:1.2rem}}
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <img src="assets/ysmen-emblem.png" alt="Y's Men International emblem">
-    <span>
-      <h1>Y's Men International</h1>
-      <p>Show music</p>
-    </span>
+  <img src="assets/ysmen-emblem.png" alt="Y's Men International emblem">
+  <h1>Y's Men International<span>Show music</span></h1>
+  <div class="lang" role="group" aria-label="Script language">
+    <button data-lang="ml">മലയാളം</button>
+    <button data-lang="en">Manglish</button>
   </div>
+  <button id="smaller" aria-label="Smaller text" title="Smaller text">A−</button>
+  <button id="bigger" aria-label="Bigger text" title="Bigger text">A+</button>
 </header>
 <main>
-  <div class="side">
-  <section class="deck" aria-label="Now playing">
-    <div class="screen"><div id="yt"></div></div>
+  <ol id="list" aria-label="Running order"></ol>
+  <article id="lines" lang="ml" tabindex="0" aria-label="Announcer script"></article>
+</main>
+<footer>
+  <div class="screen"><div id="yt"></div></div>
+  <div class="now">
     <p class="count" id="count"></p>
     <h2 id="title">Loading…</h2>
     <div class="info" id="info"></div>
-    <div class="clock"><b id="clock">0:00</b><span id="length"></span></div>
-    <div class="bar"><i id="fill"></i></div>
-    <div class="controls">
-      <button id="prev">Previous</button>
-      <button id="go" disabled>Play</button>
-      <button id="next">Next</button>
-    </div>
-    <p class="next" id="upnext"></p>
-    <p class="keys">Space plays or stops. ← → change song. ↑ ↓ scroll the script.</p>
-  </section>
-  <ol id="list" aria-label="Running order"></ol>
+    <div class="time"><b id="clock">0:00</b><div class="bar"><i id="fill"></i></div><span id="length"></span></div>
   </div>
-  <article id="script" aria-label="Announcer script">
-    <div class="tools">
-      <strong id="cuehint"></strong>
-      <button id="smaller" aria-label="Smaller text">A−</button>
-      <button id="bigger" aria-label="Bigger text">A+</button>
-    </div>
-    <div id="lines" lang="ml" tabindex="0"></div>
-  </article>
-</main>
+  <div class="controls">
+    <button id="prev" title="Previous song (←)">Previous</button>
+    <button id="go" disabled>Play</button>
+    <button id="next" title="Next song (→)">Next</button>
+  </div>
+</footer>
 
 <script src="script.js"></script>
 <script>
@@ -145,10 +120,6 @@ const CUES = [
 ];
 
 const $ = id => document.getElementById(id);
-// script.js holds what the announcer says before each song. Without it the player works on its own.
-const SCRIPT = window.SCRIPT ?? null;
-document.body.classList.toggle("scripted", !!SCRIPT);
-let shown = -1, size = 26;
 let yt = null, ytFile = "", ytStart = 0;
 const state = () => yt ? yt.getPlayerState() : -1;
 const video = {
@@ -181,7 +152,10 @@ const video = {
   },
   pause() { clearInterval(this.retry); yt?.pauseVideo(); }
 };
-let index = 0, running = false, part = 0;
+let lang = "ml";
+try { lang = localStorage.getItem("script-lang") || "ml"; } catch {}
+const script = () => (lang === "en" ? window.SCRIPT_MANGLISH : window.SCRIPT) ?? [];
+let index = 0, running = false, part = 0, shown = -1, here = -1, size = innerWidth > 880 ? 28 : 21;
 const done = new Set();
 
 const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
@@ -193,37 +167,47 @@ function renderList() {
     b.innerHTML = `<i>${i+1}</i><div><strong></strong><span></span></div><time>${fmt(lengthOf(c))}</time>`;
     b.querySelector("strong").textContent = c.name;
     b.querySelector("span").textContent = c.info;
+    b.title = c.name;
     b.setAttribute("aria-current", i === index);
     b.onclick = () => { arm(i); b.blur(); };
     li.className = done.has(i) ? "done" : "";
     li.append(b); return li;
   }));
+  $("list").children[index].scrollIntoView({block: "nearest", inline: "nearest"});
+}
+
+// Highlight the line being read; earlier lines fade.
+function mark(n, scroll) {
+  const lines = [...$("lines").querySelectorAll("p:not(.play)")];
+  if (!lines.length) return;
+  here = Math.min(lines.length - 1, Math.max(0, n));
+  lines.forEach((p, i) => { p.classList.toggle("read", i < here); p.classList.toggle("here", i === here); });
+  if (scroll) lines[here].scrollIntoView({block: "center", behavior: "smooth"});
 }
 
 function renderScript() {
-  if (!SCRIPT) return;
-  $("cuehint").textContent = running ? "Playing…" : `Read, then press Play for song ${index+1}`;
   if (shown === index) return; // keep the announcer's place
   shown = index;
-  const nodes = SCRIPT[index].split("\n\n").map(line => {
+  here = -1;
+  const nodes = (script()[index] ?? "").split("\n\n").filter(Boolean).map(line => {
     const heading = line.startsWith("### ");
     return Object.assign(document.createElement(heading ? "h3" : "p"), {textContent: heading ? line.slice(4) : line});
   });
   nodes.push(Object.assign(document.createElement("p"), {className: "play", lang: "en", textContent: `▶ Play: ${CUES[index].name}`}));
   $("lines").replaceChildren(...nodes);
+  $("lines").lang = lang === "en" ? "ml-Latn" : "ml";
   $("lines").scrollTop = 0;
-  if (matchMedia("(max-width:880px)").matches) window.scrollTo(0, 0);
 }
 
 function renderDeck() {
-  renderScript();
   const c = CUES[index];
-  $("count").textContent = `Song ${index+1} of ${CUES.length}`;
+  renderScript();
+  document.body.classList.toggle("live", running);
+  $("count").textContent = `Song ${index+1} of ${CUES.length}` + (running ? " · playing" : "");
   $("title").textContent = c.name;
   $("info").textContent = c.info;
-  $("length").textContent = `of ${fmt(lengthOf(c))}`;
-  $("upnext").replaceChildren("Up next: ", Object.assign(document.createElement("strong"), {textContent: CUES[index+1]?.name ?? "End of show"}));
-  $("go").textContent = running ? "Stop" : "Play";
+  $("length").textContent = fmt(lengthOf(c));
+  $("go").textContent = running ? "■ Stop" : "▶ Play";
   renderList();
 }
 
@@ -273,19 +257,34 @@ setInterval(() => {
 $("go").onclick = e => { go(); e.target.blur(); };
 $("prev").onclick = e => { arm(index - 1); e.target.blur(); };
 $("next").onclick = e => { arm(index + 1); e.target.blur(); };
+// Switching language keeps the announcer on the same line.
+function setLang(value) {
+  lang = value;
+  try { localStorage.setItem("script-lang", value); } catch {}
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === value));
+  const at = here;
+  shown = -1;
+  renderScript();
+  if (at >= 0) mark(at, true);
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { setLang(b.dataset.lang); b.blur(); });
 for (const [id, step] of [["smaller", -2], ["bigger", 2]])
-  $(id).onclick = () => { size = Math.min(48, Math.max(16, size + step)); $("lines").style.setProperty("--size", size + "px"); };
+  $(id).onclick = e => { size = Math.min(52, Math.max(16, size + step)); $("lines").style.setProperty("--size", size + "px"); e.target.blur(); };
+$("lines").onclick = e => {
+  const lines = [...$("lines").querySelectorAll("p:not(.play)")], n = lines.indexOf(e.target);
+  if (n >= 0) mark(n, false);
+};
 document.addEventListener("keydown", e => {
-  if (SCRIPT && (e.code === "ArrowDown" || e.code === "ArrowUp") && e.target !== $("lines")) {
-    e.preventDefault();
-    $("lines").scrollBy({top: e.code === "ArrowDown" ? 120 : -120, behavior: "smooth"});
-  }
+  // Arrows and presenter-clicker page keys step through the lines.
+  const step = {ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1}[e.code];
+  if (step) { e.preventDefault(); mark(here + step, true); }
   if (e.repeat) return;
   if (e.code === "Space") { e.preventDefault(); go(); }
   if (e.code === "ArrowRight") arm(index + 1);
   if (e.code === "ArrowLeft") arm(index - 1);
 });
 
+setLang(lang);
 renderDeck();
 window.onYouTubeIframeAPIReady = () => {
   const player = new YT.Player("yt", {
