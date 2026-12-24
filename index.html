@@ -78,6 +78,15 @@
     .controls{grid-column:1/-1}
     .controls #go{flex:1;min-width:0;padding:10px;font-size:1.3rem}
   }
+  dialog{width:min(92vw,380px);padding:20px;border:0;border-top:6px solid var(--red);border-radius:12px;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(6,47,87,.6)}
+  dialog h2{color:var(--blue)}
+  dialog p{margin:.5em 0}
+  dialog #code{width:100%;font:inherit;font-size:1.2rem;padding:10px;border:2px solid var(--line);border-radius:10px}
+  dialog label{display:block;margin-top:8px;font-size:.9rem}
+  dialog div{display:flex;justify-content:flex-end;gap:8px}
+  dialog button{padding:8px 18px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  dialog #open{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -88,8 +97,7 @@
     <button data-lang="ml">മലയാളം</button>
     <button data-lang="en">Manglish</button>
   </div>
-  <button id="mp3s" title="Choose the ten MP3 files to play without ads">Add MP3s</button>
-  <input id="files" type="file" accept=".mp3,audio/mpeg" multiple hidden>
+  <button id="unlock" title="Enter the passcode once to play without ads">Unlock songs</button>
   <button id="smaller" aria-label="Smaller text" title="Smaller text">A−</button>
   <button id="bigger" aria-label="Bigger text" title="Bigger text">A+</button>
 </header>
@@ -111,6 +119,17 @@
     <button id="next" title="Next song (→)">Next</button>
   </div>
 </footer>
+
+<dialog id="ask">
+  <form method="dialog" id="form">
+    <h2>Unlock the songs</h2>
+    <p>Type the passcode once on this device. The songs then play with no ads.</p>
+    <input id="code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-label="Passcode">
+    <label><input id="see" type="checkbox"> Show passcode</label>
+    <p id="status" role="status"></p>
+    <div><button value="later" formnovalidate id="later" type="button">Later</button><button id="open" type="submit">Unlock</button></div>
+  </form>
+</dialog>
 
 <script src="script.js?v=24f0407a"></script>
 <script>
@@ -302,6 +321,7 @@ $("lines").onclick = e => {
   if (n >= 0) mark(n, false);
 };
 document.addEventListener("keydown", e => {
+  if ($("ask").open) return;
   // Arrows and presenter-clicker page keys step through the lines.
   const step = {ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1}[e.code];
   if (step) { e.preventDefault(); mark(here + step, true); }
@@ -314,7 +334,8 @@ document.addEventListener("keydown", e => {
 setLang(lang);
 renderDeck();
 
-// MP3s chosen on this device, matched to cues by their leading number and remembered.
+// The songs are published encrypted. The passcode opens them once; this browser then keeps them.
+const LENGTHS = [40.4, 40.3, 30.8, 54.3, 31.83, 20.6, 20.77, 48.3, 24.52, 26.1];
 const added = new Set();
 const db = new Promise((ok, no) => {
   const open = indexedDB.open("show-music", 1);
@@ -322,30 +343,51 @@ const db = new Promise((ok, no) => {
   open.onsuccess = () => ok(open.result);
   open.onerror = () => no(open.error);
 });
-function addClip(i, file) {
-  const url = URL.createObjectURL(file), probe = new Audio(url);
-  probe.onloadedmetadata = () => {
-    useClip(i, url, probe.duration);
-    added.add(i);
-    $("mp3s").textContent = `MP3s ${added.size}/${CUES.length}`;
-    if (i === index && !running) { $("go").disabled = false; arm(index); } else renderList();
-  };
+// The length is known up front: iPhones will not read it from the file until something plays.
+function addClip(i, blob) {
+  useClip(i, URL.createObjectURL(blob), LENGTHS[i]);
+  added.add(i);
+  if (added.size === CUES.length) $("unlock").textContent = "No ads ✓";
+  if (i === index && !running) { $("go").disabled = false; arm(index); } else renderList();
 }
-$("mp3s").onclick = e => { $("files").click(); e.target.blur(); };
-$("files").onchange = async () => {
-  for (const file of $("files").files) {
-    const i = parseInt(file.name, 10) - 1;
-    if (!CUES[i]) continue;
-    addClip(i, file);
-    try { (await db).transaction("mp3", "readwrite").objectStore("mp3").put(file, i); } catch {}
+const bytes = hex => Uint8Array.from(hex.match(/../g), h => parseInt(h, 16));
+async function unlock(code) {
+  const get = async path => { const r = await fetch(path, {cache: "no-cache"}); if (!r.ok) throw new Error("fetch"); return r; };
+  const info = await (await get("songs/key.json")).json();
+  const plain = new TextEncoder().encode(code.toLowerCase().replace(/[^a-z0-9]/g, ""));
+  const base = await crypto.subtle.importKey("raw", plain, "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt: bytes(info.salt), iterations: info.rounds},
+    base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  for (let i = 0; i < CUES.length; i++) {
+    $("status").textContent = `Opening song ${i + 1} of ${CUES.length}…`;
+    const data = new Uint8Array(await (await get(`songs/${i + 1}.bin`)).arrayBuffer());
+    const blob = new Blob([await crypto.subtle.decrypt({name: "AES-GCM", iv: data.slice(0, 12)}, key, data.slice(12))], {type: "audio/mpeg"});
+    addClip(i, blob);
+    try { (await db).transaction("mp3", "readwrite").objectStore("mp3").put(blob, i); } catch {}
   }
+}
+$("unlock").onclick = e => { e.target.blur(); $("status").textContent = ""; $("ask").showModal(); };
+$("later").onclick = () => $("ask").close();
+$("see").onchange = () => { $("code").type = $("see").checked ? "text" : "password"; };
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("open").disabled = true;
+  $("status").textContent = "Checking…";
+  try { await unlock($("code").value); $("ask").close(); }
+  catch (err) {
+    $("status").textContent = err.name === "OperationError" ? "That passcode is not right." : "Could not load the songs. Check the internet and try again.";
+  }
+  $("open").disabled = false;
 };
+// Saved songs load by themselves; a device without them is asked for the passcode.
 db.then(d => {
-  d.transaction("mp3").objectStore("mp3").openCursor().onsuccess = e => {
+  const all = d.transaction("mp3").objectStore("mp3").openCursor();
+  all.onsuccess = e => {
     const at = e.target.result;
     if (at) { addClip(at.key, at.value); at.continue(); }
+    else if (added.size < CUES.length) $("ask").showModal();
   };
-});
+}).catch(() => $("ask").showModal());
 window.onYouTubeIframeAPIReady = () => {
   const player = new YT.Player("yt", {
     videoId: CUES[0].yt, // song may already be a saved MP3
